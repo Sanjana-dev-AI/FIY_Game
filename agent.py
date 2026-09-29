@@ -107,7 +107,8 @@ class Agent:
 
                 state = next_state
                 
-            print(f"episode={episode+1} with total reward={episode_reward} & epsilon={epsilon}")
+            epsilon_status = f"{epsilon:.4f}" if is_training else "n/a"
+            print(f"episode={episode+1} with total reward={episode_reward} & epsilon={epsilon_status}")
 
             if is_training:
                 # epsilon decay
