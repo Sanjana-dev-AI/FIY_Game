@@ -1,5 +1,5 @@
 
-name: Flappy Bird DQN CI
+name: Flappy Bird 
 
 on:
   push:
