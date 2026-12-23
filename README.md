@@ -22,7 +22,7 @@ installed.
 Use Python 3. Install the required packages:
 
 ```powershell
-python -m pip install flappy-bird-gymnasium gymnasium pyyaml torch
+python -m pip install -r requirements.txt
 ```
 
 For GPU-accelerated PyTorch, install the build that matches your CUDA setup
@@ -57,6 +57,13 @@ The `flappybirdv0` section in `parameters.yaml` controls the learning rate,
 discount factor, exploration schedule, replay memory, batch size, target
 network synchronization, and episode reward threshold. The command-line name
 must match a section in that file.
+
+## Download a Release
+
+When a GitHub Release is published, CI attaches a ZIP containing the game,
+dependencies list, demo, and included trained model. Download and extract that
+asset, install dependencies with the command above, then run the included model
+as described in [Play With The Included Model](#play-with-the-included-model).
 
 ## Project Files
 

@@ -1,0 +1,33 @@
+name: Publish game release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package downloadable game
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create release ZIP
+        run: |
+          mkdir -p dist
+          safe_tag="${GITHUB_REF_NAME//\//-}"
+          zip -r "dist/flappy-bird-dqn-${safe_tag}.zip" \
+            README.md requirements.txt parameters.yaml \
+            agent.py dqn.py experience_replay.py \
+            game_flappy_bird.py flappy-bird-gymnasium.py \
+            flappybird-demo.gif runs/flappybirdv0.pt
+
+      - name: Attach ZIP to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          fail_on_unmatched_files: true
